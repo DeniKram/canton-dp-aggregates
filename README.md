@@ -181,6 +181,29 @@ exactly, and gives a coalition the target's valuation exactly.
 
 ![fig7](results/fig7_segments.png)
 
+**6f. A valuation sum against public round announcements (E13).** CADF's `equity/valuation_usd`
+is the sum of each company's valuation at its latest priced round, so a new round moves the sum by
+that company's change. Round sizes and dates are public (press, SEC Form D); valuations usually are
+not. A rule that releases the updated sum only after m rounds mixes m changes. The observer takes the
+company with the largest announced round, estimates the other m − 1 changes from their round sizes,
+and subtracts. Baseline: estimate the target's change from its own round size, without the feed.
+Stage-calibrated to 2026 medians (seed $4.1M raised at $24.3M post-money, A $14.4M at $80M,
+B $25M at $191M, C $40M at $391M); within-stage spread, stage mix and the share of companies new
+to scope (40%) are assumptions. 20,000 releases per row.
+
+| m (rounds per release) | change within ±20%, with the feed | baseline, without the feed |
+|---|---|---|
+| 1 | 100% | 45% |
+| 3 | 70% | 42% |
+| 5 | 59% | 41% |
+| 10 | 47% | 40% |
+| 20 | 37% | 40% |
+
+A count threshold works for this metric, but the gap closes only around 15 rounds per release: the
+largest round in a batch is usually a late-stage company whose change dominates the rest. A
+synthetic version with one stage distribution gives a crossover near 10. Code:
+`src/cdp/valuation_rounds.py` (`python -m cdp.valuation_rounds`).
+
 **7. The clip bound trades bias against noise.** Cap table, tree, ε = 5: bound 50k → 5.4% error,
 100k → 4.5%, 200k → 4.8%, 1M → 19%. Choose it from public or earlier-period data, never from the
 released data itself.
@@ -218,6 +241,7 @@ src/cdp/
   registers.py    one aggregate over many registers: threshold suppression against DP
   threshold.py    threshold release on several metrics: shared vs per-metric counters
   segments.py     per-segment statistics: DP per cell against a count threshold
+  valuation_rounds.py  E13: valuation sum against public round announcements
   sensitivity.py  E8 robustness scenarios
   experiments.py  E1–E7, E9–E12 → CSV + figures in results/
 tests/test_cdp.py
