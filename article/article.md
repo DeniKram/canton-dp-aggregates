@@ -4,6 +4,8 @@ Nov 23, 2026 · Denis Kramskyi
 
 *Research article for the Canton Community Research Grants (November 2026).*
 
+> **Update, Nov 30, 2026.** Fairmint reviewed the CADF findings below (E10, E11) and [agreed with them](https://github.com/canton-foundation/canton-dev-fund/pull/890#issuecomment-7292572379). The shared CADF format stays as voted; the caveat sits with the publisher: each data provider has to apply a rule that keeps one company from being read off its own feed. For its current feed, Fairmint will not publish share counts, and will publish total valuation and holders of record once a quarter, rounded. Each declaration names the methodology it was computed under, so a later declaration can use a new one.
+
 ## TL;DR
 
 On a thin private market, publishing "only totals" is not private: two of three dealers who compare notes recover the third dealer's daily volume on every day. Two tools fix this, and they fit different cases:
@@ -232,7 +234,7 @@ Match the rule to who contributes and who reads.
 The results are directional: they come from synthetic data, not from Canton.
 
 - **Synthetic data.** Trade counts, grant rates and sizes are assumptions. The robustness check shows which conclusions survive seven alternative markets. Calibrating against real orders of magnitude (number of registers, grant frequency, dealers per asset) is the most valuable next step.
-- **Simple threshold rules.** Only "k pending changes" was modelled, counted in total or per metric. A count threshold does not guard against one dominant contribution, and other metrics (a valuation sum that moves on a single priced round) need their own analysis.
+- **Simple threshold rules.** Only "k pending changes" was modelled, counted in total or per metric. A count threshold does not guard against one dominant contribution, and other metrics (a valuation sum that moves on a single priced round) need their own analysis. A follow-up on the valuation sum is in the repository (E13).
 - **Basic composition only.** Advanced composition or Rényi DP would stretch the same budget over more releases.
 - **Attacks are lower bounds.** The recovery rates are for the attacks tried here; the ε guarantee is what holds against all of them.
 - **Honest aggregator assumed.** Neither rule proves the computation was correct.
